@@ -15,41 +15,44 @@ backend:
     deleteMedia: Delete "{{path}}" - {{author-name}} <{{author-login}}> via DecapBridge
     openAuthoring: Message {{message}} - {{author-name}} <{{author-login}}> via DecapBridge
 
-# Better Decap + Bridge logo (optional)
-logo_url: https://decapbridge.com/decapcms-with-bridge.svg
+# 后台界面语言（简体中文）与本地调试模式（仅 localhost 生效，不影响线上登录）
+locale: "zh_Hans"
+local_backend: true
 
-# Add site links in Decap CMS (optional)
+# 后台 Logo 与站点链接
+logo_url: https://decapbridge.com/decapcms-with-bridge.svg
 site_url: https://grizzlyblog.pages.dev
 
-media_folder: static/images/uploads
-public_folder: /images/uploads
+# 默认全局图片上传目录（保留兼容旧图片资源）
+media_folder: "static/images/uploads"
+public_folder: "/images/uploads"
+
+# 文件名 Slug 规范
+slug:
+  encoding: "unicode"
+  clean_accents: true
+  sanitize_replacement: "-"
 
 collections:
   # ==========================================
-  # 1. 分类 (Categories) 集合
-  # ==========================================
-  - name: "categories"
-    label: "分类"
-    folder: "content/categories"
-    create: true
-    delete: true
-    slug: "{{slug}}"
-    fields:
-      - { label: "名称", name: "title", widget: "string" }
-
-  # ==========================================
-  # 2. 文章 (Posts) 集合
+  # 1. 文章 (Posts) 集合
   # ==========================================
   - name: "posts"
-    label: "文章"
+    label: "文章管理"
+    label_singular: "文章"
+    description: "博客正文文章，发布后展示在 /posts/ 目录"
     folder: "content/posts"
     create: true
     delete: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{year}}-{{month}}-{{day}} · {{title}}"
+    media_folder: "/static/images/posts/{{year}}/{{month}}"
+    public_folder: "/images/posts/{{year}}/{{month}}"
     fields:
-      - { label: "标题", name: "title", widget: "string" }
-      - { label: "日期", name: "date", widget: "datetime" }
-      - { label: "草稿", name: "draft", widget: "boolean", default: false }
+      - { label: "标题", name: "title", widget: "string", hint: "文章主标题" }
+      - { label: "发布日期", name: "date", widget: "datetime", hint: "用于文章排序与归档展示" }
+      - { label: "设为草稿", name: "draft", widget: "boolean", default: false, hint: "开启后仅本地预览可见，线上不会发布" }
+      - { label: "文章摘要（SEO）", name: "description", widget: "text", required: false, hint: "简短概括文章内容，用于搜索引擎摘要与分享卡片" }
       - label: "分类"
         name: "categories"
         widget: "relation"
@@ -59,28 +62,86 @@ collections:
         display_fields: ["title"]
         multiple: true
         required: false
+        hint: "可从「分类管理」中选择一个或多个分类"
+      - label: "标签"
+        name: "tags"
+        widget: "list"
+        required: false
+        allow_add: true
+        hint: "输入关键词后按回车添加，用于站内标签聚合"
+      - { label: "显示目录", name: "ShowToc", widget: "boolean", default: true, required: false, hint: "短随笔可关闭文章目录" }
+      - { label: "默认展开目录", name: "TocOpen", widget: "boolean", default: false, required: false, hint: "长篇技术笔记可开启默认展开" }
+      - label: "封面图设置"
+        name: "cover"
+        widget: "object"
+        collapsed: true
+        required: false
+        summary: "{{fields.image}}"
+        fields:
+          - { label: "封面图片", name: "image", widget: "image", required: false, hint: "上传或选择文章封面图" }
+          - { label: "图片替代文本（Alt）", name: "alt", widget: "string", required: false, hint: "用于无障碍访问与 SEO" }
+          - { label: "图片说明", name: "caption", widget: "string", required: false, hint: "显示在正文页封面图下方" }
+          - { label: "在列表页隐藏", name: "hiddenInList", widget: "boolean", default: false, required: false }
+          - { label: "在正文页隐藏", name: "hiddenInSingle", widget: "boolean", default: false, required: false }
       - { label: "正文", name: "body", widget: "markdown" }
 
   # ==========================================
-  # 3. 关于页面 (About) - 单独管理
+  # 2. 说说 (Memos) 集合
+  # ==========================================
+  - name: "memos"
+    label: "说说动态"
+    label_singular: "说说"
+    description: "简短动态与灵感记录，展示在 /memos/ 时间轴"
+    folder: "content/memos"
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{year}}-{{month}}-{{day}} · {{title}}"
+    media_folder: "/static/images/memos/{{year}}/{{month}}"
+    public_folder: "/images/memos/{{year}}/{{month}}"
+    fields:
+      - { label: "标题", name: "title", widget: "string", required: false, hint: "可选，便于在后台列表中快速识别" }
+      - { label: "发布时间", name: "date", widget: "datetime" }
+      - { label: "设为草稿", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "正文内容", name: "body", widget: "markdown" }
+
+  # ==========================================
+  # 3. 分类 (Categories) 集合
+  # ==========================================
+  - name: "categories"
+    label: "分类管理"
+    label_singular: "分类"
+    description: "管理文章可选的分类列表"
+    folder: "content/categories"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "分类名称", name: "title", widget: "string" }
+
+  # ==========================================
+  # 4. 关于页面 (About) - 单独管理
   # ==========================================
   - name: "about"
     label: "关于页面"
+    description: "编辑站点「关于」介绍页"
     files:
-      - label: "About"
+      - label: "关于页面"
         name: "about"
         file: "content/about.md"
         fields:
           - { label: "标题", name: "title", widget: "string", default: "About" }
-          - { label: "描述", name: "description", widget: "text", required: false }
-          - { label: "草稿", name: "draft", widget: "boolean", default: false }
+          - { label: "页面描述", name: "description", widget: "text", required: false }
+          - { label: "设为草稿", name: "draft", widget: "boolean", default: false }
           - { label: "正文", name: "body", widget: "markdown" }
 
   # ==========================================
-  # 4. 页面 (Pages) 集合
+  # 5. 独立页面 (Pages) 集合
   # ==========================================
   - name: "pages"
-    label: "页面"
+    label: "独立页面"
+    label_singular: "独立页面"
+    description: "管理站点其他独立单页"
     folder: "content"
     create: true
     delete: true
@@ -90,20 +151,7 @@ collections:
       value: page
     fields:
       - { label: "标题", name: "title", widget: "string" }
-      - { label: "类型", name: "type", widget: "hidden", default: "page" }
-      - { label: "日期", name: "date", widget: "datetime" }
-      - { label: "草稿", name: "draft", widget: "boolean", default: false }
+      - { label: "页面类型", name: "type", widget: "hidden", default: "page" }
+      - { label: "发布日期", name: "date", widget: "datetime" }
+      - { label: "设为草稿", name: "draft", widget: "boolean", default: false }
       - { label: "正文", name: "body", widget: "markdown" }
-
-  # ==========================================
-  # 5. 说说 (Memos) 集合
-  # ==========================================
-  - name: "memos"
-    label: "说说"
-    folder: "content/memos"
-    create: true
-    delete: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    fields:
-      - { label: "发布时间", name: "date", widget: "datetime" }
-      - { label: "正文内容", name: "body", widget: "markdown" }
