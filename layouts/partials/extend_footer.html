@@ -1,4 +1,4 @@
-<!-- ===== 访客计数与站点运行时间 ===== -->
+<!-- ===== 访客计数 ===== -->
 <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <div class="site-stats">
   <span id="busuanzi_container_site_pv">总访问量 <span id="busuanzi_value_site_pv"></span> 次</span>
@@ -6,144 +6,264 @@
   <span id="busuanzi_container_site_uv">访客数 <span id="busuanzi_value_site_uv"></span> 人</span>
 </div>
 
-{{- if .IsHome }}
-<!-- ===== 首页最新文章卡片 ===== -->
-<div id="latest-posts">
+<!-- ===== 最新文章卡片 ===== -->
+<div id="latest-posts" style="display:none;">
   <h2>最新文章</h2>
   <div class="post-cards" id="post-cards"></div>
   <div class="view-all">
     <a href="/posts">查看全部文章</a>
   </div>
 </div>
-{{- end }}
 
-<!-- ===== 返回顶部按钮 ===== -->
-<div id="back-to-top" role="button" aria-label="返回顶部" title="返回顶部">
+<script>
+(function() {
+  if (window.location.pathname !== '/' && window.location.pathname !== '/index.html') return;
+
+  fetch('/index.xml')
+    .then(r => r.text())
+    .then(xml => {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xml, 'application/xml');
+      const items = Array.from(doc.querySelectorAll('item'))
+        .filter(item => {
+          const link = item.querySelector('link')?.textContent || '';
+          const title = item.querySelector('title')?.textContent || '';
+          return !link.includes('/about') && title.toLowerCase() !== 'about';
+        })
+        .slice(0, 3);
+      
+      if (items.length === 0) return;
+      // ... 后面不变
+
+      const container = document.getElementById('post-cards');
+      items.forEach(item => {
+        const title = item.querySelector('title')?.textContent || '无标题';
+        const link = item.querySelector('link')?.textContent || '#';
+        const dateStr = item.querySelector('pubDate')?.textContent || '';
+        const date = dateStr ? new Date(dateStr).toLocaleDateString('zh-CN') : '';
+
+        const card = document.createElement('article');
+        card.className = 'post-card';
+        card.innerHTML = '<a href="' + link + '"><h3>' + title + '</h3><time>' + date + '</time></a>';
+        container.appendChild(card);
+      });
+
+      document.getElementById('latest-posts').style.display = 'block';
+    })
+    .catch(() => {});
+})();
+</script>
+
+<style>
+/* 访客计数 */
+.site-stats {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #999;
+  margin: 30px 0 10px;
+  opacity: 0.7;
+}
+
+/* 最新文章区域 */
+#latest-posts {
+  max-width: 720px;
+  margin: 60px auto 40px;
+  padding: 0 20px;
+}
+
+#latest-posts h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-align: center;
+  color: #1a1a1a;
+}
+
+/* 卡片网格 */
+.post-cards {
+  display: grid;
+  gap: 16px;
+}
+
+.post-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+}
+
+.post-card a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.post-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.4;
+}
+
+.post-card time {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+/* 查看全部按钮 */
+.view-all {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.view-all a {
+  display: inline-block;
+  padding: 10px 28px;
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 24px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.view-all a:hover {
+  background: #333;
+  transform: scale(1.05);
+}
+
+/* 暗色模式适配 */
+.dark .post-card {
+  background: rgba(40, 40, 40, 0.6);
+  border-color: rgba(255,255,255,0.05);
+}
+
+.dark .post-card h3 {
+  color: #e0e0e0;
+}
+
+.dark #latest-posts h2 {
+  color: #e0e0e0;
+}
+</style>
+
+<!-- 评论区（默认隐藏，JS 控制显示） -->
+<div id="giscus-container" style="max-width: 720px; margin: 40px auto; padding: 0 20px; display: none;">
+  <script src="https://giscus.app/client.js"
+        data-repo="black123707/GrizzlyBlog"
+        data-repo-id="R_kgDOTjLXBg"
+        data-category="[在此输入分类名]"
+        data-category-id="[在此输入分类 ID]"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+  </script>
+</div>
+
+<script>
+(function() {
+  const path = window.location.pathname;
+  // 只显示在 /posts/xxx/ 单篇文章页，排除 /posts/ 列表页
+  if (path.startsWith('/posts/') && path !== '/posts/' && path !== '/posts') {
+    document.getElementById('giscus-container').style.display = 'block';
+  }
+})();
+</script>
+
+<!-- 返回顶部 -->
+<div id="back-to-top" style="position: fixed; bottom: 28px; right: 28px; width: 42px; height: 42px; background: #1a1a1a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 9999; box-shadow: 0 4px 14px rgba(0,0,0,0.2); transform: translateY(10px);">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
 </div>
 
-{{- if eq .Kind "page" }}
-<!-- ===== 单页图片点击放大 ===== -->
-<script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js"></script>
-{{- end }}
+<script>
+(function() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+  
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 400) {
+      btn.style.opacity = '1';
+      btn.style.visibility = 'visible';
+      btn.style.transform = 'translateY(0)';
+    } else {
+      btn.style.opacity = '0';
+      btn.style.visibility = 'hidden';
+      btn.style.transform = 'translateY(10px)';
+    }
+  });
+  
+  btn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+<style>
+.dark #back-to-top {
+  background: #e0e0e0 !important;
+  color: #1a1a1a !important;
+}
+#back-to-top:hover {
+  transform: scale(1.1) !important;
+}
+</style>
+
+<!-- 图片点击放大 -->
+<script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  mediumZoom('.post-content img', {
+    margin: 24,
+    background: 'rgba(0,0,0,0.85)',
+    scrollOffset: 40
+  });
+});
+</script>
+
+<!-- 站点运行时间 -->
+<script>
+(function() {
+  const start = new Date('2026-07-25'); // ← 改成你的建站日期
+  const now = new Date();
+  const days = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+  const el = document.querySelector('.site-stats');
+  if (el) {
+    el.insertAdjacentHTML('beforeend', ' · 已运行 ' + days + ' 天');
+  }
+})();
+</script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  // 1. 站点运行时间
-  const statsEl = document.querySelector('.site-stats');
-  if (statsEl) {
-    const start = new Date('2026-07-25');
-    const days = Math.floor((Date.now() - start.getTime()) / (1000 * 60 * 60 * 24));
-    statsEl.insertAdjacentHTML('beforeend', ' · 已运行 ' + days + ' 天');
-  }
-
-  // 2. 返回顶部按钮
-  const backToTop = document.getElementById('back-to-top');
-  if (backToTop) {
-    window.addEventListener('scroll', function() {
-      backToTop.classList.toggle('is-visible', window.scrollY > 400);
-    }, { passive: true });
-    backToTop.addEventListener('click', function() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  // 3. 外部链接新标签页打开
-  document.querySelectorAll('.post-content a, article a').forEach(function(link) {
-    if (link.hostname && link.hostname !== window.location.hostname) {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    }
-  });
-
-  // 4. 图片点击放大（单页加载 mediumZoom 后生效）
-  if (typeof window.mediumZoom === 'function') {
-    window.mediumZoom('.post-content img', {
-      margin: 24,
-      background: 'rgba(0,0,0,0.85)',
-      scrollOffset: 40
-    });
-  }
-
-  // 5. 首页专属交互：头像/昵称跳转、打字机座右铭、最新文章卡片
-  document.querySelectorAll('.profile_inner img, .profile_inner h1').forEach(function(el) {
-    el.addEventListener('click', function() {
+  // 头像点击跳转
+  const avatar = document.querySelector('.profile img, .profile_inner img, .profile-image');
+  if (avatar) {
+    avatar.addEventListener('click', function() {
       window.location.href = '/about';
     });
-  });
-
-  const subtitle = document.querySelector('.profile_inner span:last-of-type');
-  if (subtitle) {
-    const quotes = [
-      'Per aspera ad astra.',
-      'Stay hungry, stay foolish.',
-      'Less is more.',
-      'Think different.',
-      'Done is better than perfect.',
-      'Be the change you wish to see.',
-      'Simplicity is the ultimate sophistication.'
-    ];
-    const text = quotes[Math.floor(Math.random() * quotes.length)];
-    subtitle.textContent = '';
-    subtitle.style.minHeight = '1.5em';
-
-    let index = 0;
-    (function type() {
-      if (index < text.length) {
-        subtitle.textContent += text.charAt(index++);
-        setTimeout(type, 100);
-      } else {
-        const cursor = document.createElement('span');
-        cursor.className = 'typewriter-cursor';
-        subtitle.appendChild(cursor);
-      }
-    })();
   }
-
-  const latestSection = document.getElementById('latest-posts');
-  const cardContainer = document.getElementById('post-cards');
-  if (latestSection && cardContainer) {
-    fetch('/index.xml')
-      .then(function(r) { return r.text(); })
-      .then(function(xml) {
-        const doc = new DOMParser().parseFromString(xml, 'application/xml');
-        const items = Array.from(doc.querySelectorAll('item'))
-          .filter(function(item) {
-            const link = item.querySelector('link')?.textContent || '';
-            const title = item.querySelector('title')?.textContent || '';
-            return !link.includes('/about') && title.toLowerCase() !== 'about';
-          })
-          .slice(0, 3);
-
-        if (items.length === 0) return;
-
-        items.forEach(function(item) {
-          const title = item.querySelector('title')?.textContent || '无标题';
-          const link = item.querySelector('link')?.textContent || '#';
-          const dateStr = item.querySelector('pubDate')?.textContent || '';
-          const date = dateStr ? new Date(dateStr).toLocaleDateString('zh-CN') : '';
-
-          const card = document.createElement('article');
-          card.className = 'post-card';
-
-          const anchor = document.createElement('a');
-          anchor.href = link;
-
-          const heading = document.createElement('h3');
-          heading.textContent = title;
-
-          const time = document.createElement('time');
-          time.textContent = date;
-
-          anchor.appendChild(heading);
-          anchor.appendChild(time);
-          card.appendChild(anchor);
-          cardContainer.appendChild(card);
-        });
-
-        latestSection.style.display = 'block';
-      })
-      .catch(function() {});
+  
+  // 昵称点击跳转
+  const name = document.querySelector('.profile h1, .profile_inner h1, .profile-name');
+  if (name) {
+    name.addEventListener('click', function() {
+      window.location.href = '/about';
+    });
   }
 });
 </script>

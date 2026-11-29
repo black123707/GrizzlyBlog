@@ -183,12 +183,20 @@
 <!-- 周视图 -->
 <div class="archive-view" id="view-weekly" style="display:none">
   {{- $scratch := newScratch }}
-  {{- $weekKeys := slice }}
   {{- range $postPages }}
-    {{- $week := div (add .Date.YearDay 6) 7 }}
-    {{- $key := printf "%d-W%02d" .Date.Year $week }}
+    {{- $year := .Date.Year }}
+    {{- $dayOfYear := .Date.YearDay }}
+    {{- $week := div (add $dayOfYear 6) 7 }}
+    {{- $key := printf "%d-W%02d" $year $week }}
     {{- $existing := $scratch.Get $key | default slice }}
     {{- $scratch.Set $key ($existing | append .) }}
+  {{- end }}
+  {{- $weekKeys := slice }}
+  {{- range $postPages }}
+    {{- $year := .Date.Year }}
+    {{- $dayOfYear := .Date.YearDay }}
+    {{- $week := div (add $dayOfYear 6) 7 }}
+    {{- $key := printf "%d-W%02d" $year $week }}
     {{- if not (in $weekKeys $key) }}
       {{- $weekKeys = $weekKeys | append $key }}
     {{- end }}

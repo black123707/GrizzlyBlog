@@ -1,62 +1,45 @@
 /* ============================================
-   首页 Profile：头像、昵称浮动与社交图标悬停
+   头像 & 昵称浮动效果 + 深抹茶色
    ============================================ */
 
-/* 头像尺寸与浮动 */
-.profile_inner img {
-  width: 150px;
-  height: 150px;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+/* --- 头像浮动 --- */
+.profile img,
+.profile_inner img,
+.home-profile img,
+.profile .profile-image {
   transition: transform 0.3s ease, box-shadow 0.3s ease !important;
   cursor: pointer !important;
 }
 
-.profile_inner img:hover {
+.profile img:hover,
+.profile_inner img:hover,
+.home-profile img:hover,
+.profile .profile-image:hover {
   transform: translateY(-6px) !important;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12) !important;
 }
 
-/* 昵称浮动与深抹茶色悬停 */
-.profile_inner h1 {
+/* --- 昵称浮动 + 深抹茶色 --- */
+.profile h1,
+.profile .profile-name,
+.profile_inner h1,
+.home-profile h1 {
   transition: transform 0.3s ease, color 0.3s ease !important;
   cursor: pointer !important;
-  display: inline-block !important;
+  display: inline-block !important; /* 让 transform 生效 */
 }
 
-.profile_inner h1:hover {
+.profile h1:hover,
+.profile .profile-name:hover,
+.profile_inner h1:hover,
+.home-profile h1:hover {
   transform: translateY(-3px) !important;
-  color: #4a7c59 !important;
+  color: #4a7c59 !important; /* 深抹茶色 */
 }
 
-html[data-theme="dark"] .profile_inner h1:hover {
-  color: #6a9f7a !important;
-}
-
-/* 社交图标悬停 */
-.social-icons a {
-  transition: transform 0.2s ease, opacity 0.2s ease;
-  margin: 0 8px;
-  display: inline-block;
-}
-
-.social-icons a:hover {
-  transform: translateY(-3px) scale(1.15);
-  opacity: 0.85;
-}
-
-.social-icons a[href*="github.com"]:hover svg {
-  fill: #24292f !important;
-}
-
-html[data-theme="dark"] .social-icons a[href*="github.com"]:hover svg {
-  fill: #f0f6fc !important;
-}
-
-.social-icons a[href*="bilibili.com"]:hover svg {
-  fill: #FB7299 !important;
-}
-
-.social-icons a[href*="zhihu.com"]:hover svg {
-  fill: #0084FF !important;
+/* 夜间模式：保持深抹茶色，或改成浅抹茶色 */
+.dark .profile h1:hover,
+html[data-theme="dark"] .profile h1:hover,
+[data-theme="dark"] .profile h1:hover {
+  color: #6a9f7a !important; /* 夜间用稍亮的抹茶绿 */
 }

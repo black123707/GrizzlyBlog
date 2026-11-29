@@ -8,22 +8,15 @@ title = 'My Blog'
 
 [params]
   ShowPostNavLinks = true
-  ShowCodeCopyButtons = true
+  ShowCodeCopyButtons = true 
   ShowToc = true
+  TocOpen = false
   ShowReadingTime = true
   ShowWordCount = true
   ShowLastMod = true
   ShowBreadCrumbs = true
-  disableScrollToTop = true
-  comments = true
-
-  # Giscus 评论配置：在 https://giscus.app 获取 category 与 categoryId 后取消注释即可在文章页启用
-  [params.giscus]
-    repo = "black123707/GrizzlyBlog"
-    repoId = "R_kgDOTjLXBg"
-    category = ""
-    categoryId = ""
-
+  searchHidden = true
+  
   [params.profileMode]
     enabled = true
     title = "㌍㌫㌶㌫㌶"
@@ -32,11 +25,11 @@ title = 'My Blog'
     imageTitle = "头像"
     imageWidth = 150
     imageHeight = 150
-
+    
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/black123707"
-
+    
   [[params.socialIcons]]
     name = "bilibili"
     url = "https://space.bilibili.com/520208446?spm_id_from=333.40164.0.0"
@@ -44,11 +37,10 @@ title = 'My Blog'
   [[params.socialIcons]]
     name = "zhihu"
     url = "https://www.zhihu.com/people/764168"
-
+    
   [[params.profileMode.buttons]]
     name = "My Blog"
-    url = "/posts"
-
+    url = "/posts" 
   [[params.profileMode.buttons]]
     name = "关于网站"
     url = "/about"
@@ -91,7 +83,13 @@ title = 'My Blog'
   name = "Write"
   url = "/admin/"
   weight = 30
+  [menu.main.params]
+    class = "write-btn"
 
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  
 [markup]
   [markup.highlight]
     noClasses = false
@@ -100,3 +98,9 @@ title = 'My Blog'
 [imaging]
   quality = 85
   resampleFilter = "lanczos"
+
+[minify]
+  disableCSS = false
+  disableHTML = false
+  disableJS = false
+  disableJSON = false
