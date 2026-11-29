@@ -1,9 +1,7 @@
-<!-- 预连接 Cloudflare -->
-<link rel="preconnect" href="https://grizzlyblog.pages.dev" crossorigin>
-<link rel="dns-prefetch" href="https://grizzlyblog.pages.dev">
-
-<!-- 预加载首屏头像（根据你的实际路径修改） -->
+{{- if .IsHome }}
+<!-- 预加载首屏头像 -->
 <link rel="preload" as="image" href="/images/avatar.webp" type="image/webp" fetchpriority="high">
+{{- end }}
 
 <!-- 首屏关键样式：防止头像加载时布局偏移 -->
 <style>
@@ -16,23 +14,6 @@
   img { max-width: 100%; height: auto; }
   @font-face { font-display: swap !important; }
 </style>
-
-<meta name="build-time" content="{{ now.Format "20060102150405" }}">
-
-<!-- Swup.js -->
-<script src="https://unpkg.com/swup@4.8.1/dist/swup.umd.js"></script>
-<script src="https://unpkg.com/@swup/head-plugin@2.2.0/dist/index.umd.js"></script>
-<script src="https://unpkg.com/@swup/scripts-plugin@2.1.0/dist/index.umd.js"></script>
-
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const main = document.querySelector('main.main') || document.querySelector('main');
-  if (main) {
-    main.classList.add('transition-main', 'transition-slide');
-    main.id = 'swup';
-  }
-});
-</script>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
@@ -97,72 +78,26 @@ body, .post-content, .post-card, .profile, header, nav {
 }
 </style>
 
-<!-- ===== 1. 禁止浏览器缓存 HTML 页面 ===== -->
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-
-<!-- ===== 2. 构建版本检测：新部署时自动刷新 ===== -->
-<script>
-(function() {
-  const BUILD_ID = '{{ now.Format "20060102150405" }}';
-  const stored = localStorage.getItem('site-build-id');
-  if (stored && stored !== BUILD_ID) {
-    localStorage.setItem('site-build-id', BUILD_ID);
-    location.reload();
-  } else {
-    localStorage.setItem('site-build-id', BUILD_ID);
-  }
-})();
-</script>
-
-<!-- ===== 3. 从 bfcache 恢复时自动刷新 ===== -->
-<script>
-window.addEventListener('pageshow', function(e) {
-  if (e.persisted) {
-    window.location.reload();
-  }
-});
-</script>
-
-<!-- ===== 4. 给 CSS/JS 资源加时间戳，防止浏览器缓存旧版本 ===== -->
-<script>
-(function() {
-  var ts = Date.now();
-  var links = document.querySelectorAll('link[rel="stylesheet"], script[src]');
-  links.forEach(function(el) {
-    var attr = el.href ? 'href' : 'src';
-    var url = el[attr];
-    if (!url || url.startsWith('data:') || url.startsWith('blob:')) return;
-    if (url.includes('?')) {
-      el[attr] = url.replace(/([?&])v=[^&]+/, '$1v=' + ts) + '&v=' + ts;
-    } else {
-      el[attr] = url + '?v=' + ts;
-    }
-  });
-})();
-</script>
-
-<!-- ===== 5. Service Worker 注册 ===== -->
+<!-- ===== Service Worker 注册（仅缓存同源静态指纹资源并自动清理旧缓存） ===== -->
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(function() {});
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/sw.js').catch(function() {});
+  });
 }
 </script>
 
-<!-- ===== 6. 外部链接新标签页打开 ===== -->
-<script>
-document.querySelectorAll('.post-content a, article a').forEach(function(link) {
-  if (link.hostname && link.hostname !== window.location.hostname) {
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-  }
-});
-</script>
-
-<!-- ===== 7. 随机座右铭 + 打字机效果 + Write 按钮样式 ===== -->
+<!-- ===== 外部链接新标签页打开 + 随机座右铭 + 打字机效果 + Write 按钮样式 ===== -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+  // 外部链接新标签页打开
+  document.querySelectorAll('.post-content a, article a').forEach(function(link) {
+    if (link.hostname && link.hostname !== window.location.hostname) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+  });
+
   // 随机座右铭列表
   const quotes = [
     "Per aspera ad astra.",

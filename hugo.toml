@@ -16,7 +16,6 @@ title = 'My Blog'
   ShowLastMod = true
   ShowBreadCrumbs = true
   searchHidden = true
-  assets.disableFingerprinting = true
   
   [params.profileMode]
     enabled = true

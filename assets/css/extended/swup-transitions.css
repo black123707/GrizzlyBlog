@@ -1,63 +1,55 @@
 /* ============================================
-   Swup.js 页面过渡动画
+   原生跨文档页面过渡动画（CSS View Transitions）
+   替代 Swup.js：零 JS 开销，完全兼容 bfcache 与所有页面脚本
    ============================================ */
 
-/* ---- 基础设置 ---- */
-html.is-changing .transition-main {
-  transition: opacity 0.35s ease, transform 0.35s ease;
+@view-transition {
+  navigation: auto;
 }
 
-/* ---- 当前页面淡出 + 上移 ---- */
-html.is-animating .transition-main {
-  opacity: 0;
-  transform: translateY(12px);
+/* 导航栏保持稳定，仅让主内容区参与平滑过渡 */
+header.header {
+  view-transition-name: site-header;
 }
 
-/* ---- 新页面淡入 + 从下方归位 ---- */
-html.is-rendering .transition-main {
-  opacity: 1;
-  transform: translateY(0);
+main.main {
+  view-transition-name: main-content;
 }
 
-/* ---- 快速模式（浏览器前进/后退） ---- */
-html.is-changing.is-popstate .transition-main {
-  transition-duration: 0.2s;
+::view-transition-old(main-content) {
+  animation: 0.2s ease-out both vt-fade-out;
 }
 
-/* ============================================
-   可选：更丰富的过渡效果（二选一）
-   ============================================ */
-
-/* ---- 方案 A：淡入淡出（默认，最稳定） ---- */
-.transition-fade {
-  transition: opacity 0.4s ease;
-}
-html.is-animating .transition-fade {
-  opacity: 0;
+::view-transition-new(main-content) {
+  animation: 0.3s cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in;
 }
 
-/* ---- 方案 B：滑动 + 淡入（更动感） ---- */
-.transition-slide {
-  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-html.is-animating .transition-slide {
-  opacity: 0;
-  transform: translateY(20px) scale(0.98);
-}
-html.is-rendering .transition-slide {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
-/* ============================================
-   进度条（可选，提升感知）
-   ============================================ */
-.swup-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  background: #4a7c59; /* 深抹茶色，与你的主题呼应 */
-  z-index: 9999;
-  transition: width 0.2s ease;
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 尊重系统的"减少动态效果"辅助设置 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
