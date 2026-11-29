@@ -3,154 +3,23 @@
 <link rel="preload" as="image" href="/images/avatar.webp" type="image/webp" fetchpriority="high">
 {{- end }}
 
-<!-- 首屏关键样式：防止头像加载时布局偏移 -->
+<!-- 外部字体样式（由 link 替代 CSS @import，避免串行阻塞且合规生效） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+
+<!-- 首屏防布局偏移基础规则 -->
 <style>
-  .profile img, .profile_inner img, .home-profile img {
-    width: 150px !important;
-    height: 150px !important;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-  }
   img { max-width: 100%; height: auto; }
-  @font-face { font-display: swap !important; }
 </style>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
-@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css');
-
-/* 打字机光标 */
-.typewriter-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1.1em;
-  background: currentColor;
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* 全局字体：英文打字机 + 中文霞鹜文楷 */
-body, .post-content, .post-title, h1, h2, h3, h4, h5, h6, 
-.entry-header, .profile .title, .profile .subtitle, 
-.post-meta, .pagetitle, .breadcrumbs, nav a, .post-card h3 {
-  font-family: 'Special Elite', 'LXGW WenKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  letter-spacing: 0.03em;
-}
-
-/* 代码块等宽字体 */
-pre, code, kbd, samp {
-  font-family: 'Courier New', monospace !important;
-}
-
-/* 暗色模式过渡动画 */
-body, .post-content, .post-card, .profile, header, nav {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-/* 社交图标悬停 */
-.social-icons a {
-  transition: transform 0.2s ease, opacity 0.2s ease;
-  margin: 0 8px;
-  display: inline-block;
-}
-
-.social-icons a:hover {
-  transform: translateY(-3px) scale(1.15);
-  opacity: 0.85;
-}
-
-.social-icons a[href*="github.com"]:hover svg {
-  fill: #24292f !important;
-}
-
-.social-icons a[href*="bilibili.com"]:hover svg {
-  fill: #FB7299 !important;
-}
-
-.social-icons a[href*="zhihu.com"]:hover svg {
-  fill: #0084FF !important;
-}
-</style>
-
-<!-- ===== Service Worker 注册（仅缓存同源静态指纹资源并自动清理旧缓存） ===== -->
+<!-- Service Worker 注册（仅缓存同源静态指纹资源并自动清理旧缓存） -->
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('/sw.js').catch(function() {});
   });
 }
-</script>
-
-<!-- ===== 外部链接新标签页打开 + 随机座右铭 + 打字机效果 + Write 按钮样式 ===== -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  // 外部链接新标签页打开
-  document.querySelectorAll('.post-content a, article a').forEach(function(link) {
-    if (link.hostname && link.hostname !== window.location.hostname) {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    }
-  });
-
-  // 随机座右铭列表
-  const quotes = [
-    "Per aspera ad astra.",
-    "Stay hungry, stay foolish.",
-    "Less is more.",
-    "Think different.",
-    "Done is better than perfect.",
-    "Be the change you wish to see.",
-    "Simplicity is the ultimate sophistication."
-  ];
-
-  // Write 按钮样式
-  document.querySelectorAll('nav a, header a, #menu a').forEach(function(link) {
-    if (link.textContent.trim() === 'Write') {
-      link.style.cssText = 'background:#1a1a1a !important;color:#fff !important;padding:3px 14px !important;border-radius:20px !important;font-size:0.8rem !important;font-weight:500 !important;letter-spacing:0.02em !important;transition:all 0.2s ease !important;margin-left:4px !important;display:inline-block !important;line-height:1.4 !important;';
-      link.addEventListener('mouseenter', function() {
-        this.style.background = '#333';
-        this.style.transform = 'translateY(-1px)';
-      });
-      link.addEventListener('mouseleave', function() {
-        this.style.background = '#1a1a1a';
-        this.style.transform = '';
-      });
-    }
-  });
-
-  // 打字机效果
-  const subtitle = document.querySelector('.profile-subtitle') 
-                || document.querySelector('.profile .subtitle')
-                || document.querySelector('.home-info .entry-content')
-                || document.querySelector('.profile_inner span:last-of-type');
-
-  if (!subtitle) {
-    console.log('Typewriter: 未找到副标题元素');
-    return;
-  }
-
-  const text = quotes[Math.floor(Math.random() * quotes.length)];
-  subtitle.innerHTML = '';
-  subtitle.style.minHeight = '1.5em';
-
-  var i = 0;
-  function type() {
-    if (i < text.length) {
-      subtitle.innerHTML += text.charAt(i);
-      i++;
-      setTimeout(type, 100);
-    } else {
-      var cursor = document.createElement('span');
-      cursor.className = 'typewriter-cursor';
-      subtitle.appendChild(cursor);
-    }
-  }
-  type();
-});
 </script>

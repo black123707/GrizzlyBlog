@@ -1,21 +1,39 @@
 /* ============================================
-   平衡版字体 & 间距调整（适中，不拥挤也不松散）
-   放置路径: assets/css/extended/font-size.css
+   全局字体、字号与基础排版间距
    ============================================ */
 
-/* ---------- 1. 全局基础字体 ---------- */
+/* ---------- 1. 全局字体与暗色模式过渡 ---------- */
+body, .post-content, .post-title, h1, h2, h3, h4, h5, h6,
+.entry-header, .profile .title, .profile .subtitle,
+.post-meta, .pagetitle, .breadcrumbs, nav a, .post-card h3 {
+  font-family: 'Special Elite', 'LXGW WenKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+pre, code, kbd, samp {
+  font-family: 'Courier New', monospace !important;
+}
+
+body, .post-content, .post-card, .profile, header, nav {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ---------- 2. 基础与正文排版 ---------- */
 body {
   font-size: 15px;
   line-height: 1.65;
 }
 
-/* ---------- 2. 文章正文 ---------- */
 .post-content {
   font-size: 16px;
   line-height: 1.8;
 }
 
-/* ---------- 3. 文章标题 ---------- */
+.post-content p {
+  margin: 14px 0;
+}
+
+/* ---------- 3. 标题层级 ---------- */
 .post-title {
   font-size: 30px;
   margin-bottom: 12px;
@@ -28,99 +46,53 @@ body {
 .post-content h5 { font-size: 16px; margin: 16px 0 6px; }
 .post-content h6 { font-size: 15px; margin: 14px 0 6px; }
 
-/* ---------- 4. 首页/列表页标题 ---------- */
+/* ---------- 4. 列表与首页头部 ---------- */
 .entry-header h2 {
   font-size: 20px;
   margin-bottom: 6px;
 }
 
-/* 首页 Profile 标题 */
 .profile .title {
   font-size: 32px;
   margin-bottom: 8px;
 }
 
-/* 首页副标题/座右铭 */
-.profile .subtitle,
-.profile-subtitle {
+.profile .subtitle {
   font-size: 15px;
   margin-top: 6px;
 }
 
-/* ---------- 5. 元信息 ---------- */
+/* ---------- 5. 辅助元素与间距 ---------- */
 .post-meta,
-.entry-footer {
+.entry-footer,
+.footer {
   font-size: 13px;
 }
 
-/* ---------- 6. 导航栏 ---------- */
 nav a,
 #menu a {
   font-size: 14px;
 }
 
-/* ---------- 7. 代码块 ---------- */
-pre, code, kbd, samp {
+kbd, samp {
   font-size: 14px;
 }
 
-/* ---------- 8. 归档页 ---------- */
-.archive-group-title {
-  font-size: 18px;
-}
-
-.archive-item-title {
-  font-size: 15px;
-}
-
-.archive-item-date,
-.archive-group-count {
-  font-size: 13px;
-}
-
-/* ---------- 9. 页脚 ---------- */
-.footer {
-  font-size: 13px;
-}
-
-/* ---------- 10. 间距适中化 ---------- */
-/* 文章卡片间距 */
 .post-entry,
 .first-entry {
   padding: 20px;
   margin-bottom: 16px;
 }
 
-/* 归档分组卡片 */
-.archive-group {
-  padding: 20px 24px;
-  margin-bottom: 16px;
-}
-
-.archive-group-header {
-  margin-bottom: 16px;
-  padding-bottom: 10px;
-}
-
-.archive-item {
-  padding: 8px 0;
-}
-
-/* 文章页间距 */
 .post-single .post-header {
   margin-bottom: 28px;
 }
 
-.post-content p {
-  margin: 14px 0;
-}
-
-/* 首页按钮间距 */
 .profile .buttons {
   margin-top: 16px;
 }
 
-/* ---------- 11. 移动端适配 ---------- */
+/* ---------- 6. 移动端适配 ---------- */
 @media (max-width: 768px) {
   body {
     font-size: 14px;
@@ -144,9 +116,5 @@ pre, code, kbd, samp {
 
   .profile .title {
     font-size: 28px;
-  }
-
-  .archive-group {
-    padding: 16px 18px;
   }
 }

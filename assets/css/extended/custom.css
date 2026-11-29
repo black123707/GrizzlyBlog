@@ -1,339 +1,317 @@
-/* 隐藏 PaperMod 自带的灰色返回顶部按钮，保留自定义的黑色按钮 */
-.top-link {
-  display: none !important;
+/* ============================================
+   自定义组件样式：导航栏、归档页、标签、Memos、最新文章、返回顶部
+   ============================================ */
+
+/* ============================================
+   一、导航栏 Write 按钮与打字机光标
+   ============================================ */
+
+#menu a[href$="/admin/"] {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 3px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  margin-left: 4px;
+  display: inline-block;
+  line-height: 1.4;
+}
+
+#menu a[href$="/admin/"]:hover {
+  background: #333;
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] #menu a[href$="/admin/"] {
+  background: #e0e0e0;
+  color: #1a1a1a;
+}
+
+html[data-theme="dark"] #menu a[href$="/admin/"]:hover {
+  background: #fff;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: currentColor;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 /* ============================================
-   PaperMod 归档页 + 文章卡片标签 + Memos 时间轴样式
-   放置路径: assets/css/extended/custom.css
+   二、Posts 页面归档 Tab 切换 + 分组视图
    ============================================ */
 
-/* ============================================
-   一、Posts 页面归档 Tab 切换 + 分组视图
-   ============================================ */
-
-/* ---------- Tab 切换栏 ---------- */
 .archive-tabs {
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-    margin: 24px auto 32px;
-    padding: 4px;
-    background: var(--code-bg);
-    border-radius: 12px;
-    width: fit-content;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 24px auto 32px;
+  padding: 4px;
+  background: var(--code-bg);
+  border-radius: 12px;
+  width: fit-content;
 }
 
 .archive-tab {
-    padding: 6px 20px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--secondary);
-    font-size: 14px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
+  padding: 6px 20px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .archive-tab:hover {
-    color: var(--primary);
+  color: var(--primary);
 }
 
 .archive-tab.active {
-    background: #4ecdc4;
-    color: #fff;
-    font-weight: 500;
+  background: #4ecdc4;
+  color: #fff;
+  font-weight: 500;
 }
 
-.dark .archive-tab.active {
-    background: #3dbdb5;
+html[data-theme="dark"] .archive-tab.active {
+  background: #3dbdb5;
 }
 
-/* ---------- 视图容器 ---------- */
 .archive-view {
-    animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.3s ease;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- 分组卡片 ---------- */
 .archive-group {
-    background: var(--entry);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px 24px;
-    margin-bottom: 16px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .archive-group:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.dark .archive-group:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+html[data-theme="dark"] .archive-group:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* ---------- 分组头部 ---------- */
 .archive-group-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
 }
 
 .archive-group-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--primary);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
 }
 
 .archive-group-count {
-    font-size: 13px;
-    color: var(--secondary);
-    background: var(--tertiary);
-    padding: 2px 10px;
-    border-radius: 12px;
+  font-size: 13px;
+  color: var(--secondary);
+  background: var(--tertiary);
+  padding: 2px 10px;
+  border-radius: 12px;
 }
 
-/* ---------- 文章列表项 ---------- */
 .archive-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
 }
 
 .archive-item:not(:last-child) {
-    border-bottom: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
 }
 
 .archive-item-date {
-    font-size: 13px;
-    color: var(--secondary);
-    font-variant-numeric: tabular-nums;
-    min-width: 42px;
-    text-align: right;
-    flex-shrink: 0;
+  font-size: 13px;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+  min-width: 42px;
+  text-align: right;
+  flex-shrink: 0;
 }
 
 .archive-item-dot {
-    color: var(--secondary);
-    opacity: 0.4;
-    font-size: 10px;
-    flex-shrink: 0;
+  color: var(--secondary);
+  opacity: 0.4;
+  font-size: 10px;
+  flex-shrink: 0;
 }
 
 .archive-item-title {
-    flex: 1;
-    font-size: 15px;
-    color: var(--primary);
-    text-decoration: none;
-    transition: color 0.2s ease;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  flex: 1;
+  font-size: 15px;
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .archive-item-title:hover {
-    color: var(--secondary);
-    text-decoration: underline;
+  color: var(--secondary);
+  text-decoration: underline;
 }
 
-/* ---------- 标签 ---------- */
 .archive-item-tags {
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
-    margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
 .archive-item-tag {
-    font-size: 12px;
-    color: var(--secondary);
-    opacity: 0.7;
+  font-size: 12px;
+  color: var(--secondary);
+  opacity: 0.7;
 }
 
 /* ============================================
-   二、文章卡片下方分类/标签
+   三、文章卡片下方分类 / 标签
    ============================================ */
 
 .entry-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-    padding: 0 2px;
-    position: relative;
-    z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 0 2px;
+  position: relative;
+  z-index: 2;
 }
 
 .entry-tag {
-    display: inline-block;
-    font-size: 12px;
-    line-height: 1.4;
-    padding: 2px 10px;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: opacity 0.2s ease;
-    position: relative;
-    z-index: 2;
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 2px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+  position: relative;
+  z-index: 2;
 }
 
 .entry-tag:hover {
-    opacity: 0.8;
+  opacity: 0.8;
 }
 
 .entry-tag--category {
-    color: var(--primary);
-    background: var(--tertiary);
-    border: 1px solid var(--border);
+  color: var(--primary);
+  background: var(--tertiary);
+  border: 1px solid var(--border);
 }
 
 .entry-tag--tag {
-    color: var(--secondary);
-    background: transparent;
-    border: 1px solid var(--border);
-}
-
-.dark .entry-tag--category {
-    background: var(--tertiary);
-    border-color: var(--border);
-}
-
-.dark .entry-tag--tag {
-    border-color: var(--border);
+  color: var(--secondary);
+  background: transparent;
+  border: 1px solid var(--border);
 }
 
 /* ============================================
-   三、移动端适配
+   四、Memos 极客时间轴
    ============================================ */
 
-@media (max-width: 768px) {
-    .archive-tabs {
-        gap: 2px;
-        padding: 3px;
-    }
-
-    .archive-tab {
-        padding: 5px 14px;
-        font-size: 13px;
-    }
-
-    .archive-group {
-        padding: 16px;
-        border-radius: 12px;
-    }
-
-    .archive-item {
-        flex-wrap: wrap;
-        gap: 4px 8px;
-    }
-
-    .archive-item-title {
-        white-space: normal;
-        line-height: 1.4;
-    }
-
-    .archive-item-tags {
-        width: 100%;
-        margin-left: 52px;
-        margin-top: 2px;
-    }
-}
-
-/* ============================================
-   四、Memos 极客时间轴样式
-   ============================================ */
-
-/* 时间轴整体容器 */
 .timeline-container {
-    position: relative;
-    margin: 40px 0;
-    padding-left: 30px;
+  position: relative;
+  margin: 40px 0;
+  padding-left: 30px;
 }
 
-/* 纵向的主时间轴线条 */
 .timeline-container::before {
-    content: '';
-    position: absolute;
-    left: 9px;
-    top: 5px;
-    bottom: 5px;
-    width: 2px;
-    background: var(--border);
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 5px;
+  bottom: 5px;
+  width: 2px;
+  background: var(--border);
 }
 
-/* 每一个说说项 */
 .timeline-item {
-    position: relative;
-    margin-bottom: 30px;
+  position: relative;
+  margin-bottom: 30px;
 }
 
-/* 时间轴上的小圆点 */
 .timeline-dot {
-    position: absolute;
-    left: -30px;
-    top: 6px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--primary);
-    border: 3px solid var(--entry);
-    transition: transform 0.2s ease;
+  position: absolute;
+  left: -30px;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid var(--entry);
+  transition: transform 0.2s ease;
 }
 
 .timeline-item:hover .timeline-dot {
-    transform: scale(1.2);
+  transform: scale(1.2);
 }
 
-/* 右侧内容卡片 */
 .timeline-content {
-    background: var(--entry);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 15px 20px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-    transition: all 0.2s ease;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 15px 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
 }
 
 .timeline-content:hover {
-    border-color: var(--secondary);
-    transform: translateY(-2px);
+  border-color: var(--secondary);
+  transform: translateY(-2px);
 }
 
-/* 时间戳样式 */
 .timeline-date {
-    font-size: 0.85rem;
-    color: var(--secondary);
-    margin-bottom: 8px;
-    font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--secondary);
+  margin-bottom: 8px;
+  font-family: monospace;
 }
 
-/* 说说正文排版 */
 .timeline-body p {
-    margin: 0;
-    line-height: 1.6;
-    color: var(--primary);
+  margin: 0;
+  line-height: 1.6;
+  color: var(--primary);
 }
 
 /* ============================================
-   首页按钮 Hover 上浮效果
+   五、首页按钮上浮效果与间距微调
    ============================================ */
 
-/* 针对首页那两个按钮 */
-.buttons a.button,
-.home-buttons a.button,
-.entry-cover .buttons a.button {
-  /* 过渡动画：位移、阴影、背景色同时变化 */
+.buttons a.button {
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
               box-shadow 0.35s ease,
               background-color 0.3s ease,
@@ -341,78 +319,232 @@
   will-change: transform;
 }
 
-/* Hover 状态：上浮 + 扩散阴影 */
-.buttons a.button:hover,
-.home-buttons a.button:hover,
-.entry-cover .buttons a.button:hover {
+.buttons a.button:hover {
   transform: translateY(-5px);
-  /* 浅色模式：柔和的灰色阴影 */
   box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.15),
               0 4px 8px -2px rgba(0, 0, 0, 0.08);
 }
 
-/* 点击时的反馈：稍微下沉，有按下去的感觉 */
-.buttons a.button:active,
-.home-buttons a.button:active,
-.entry-cover .buttons a.button:active {
+.buttons a.button:active {
   transform: translateY(-1px);
   box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.1);
 }
 
-/* ============================================
-   深色模式适配
-   ============================================ */
-
-/* PaperMod 深色模式下，阴影用更深的黑色，避免发灰 */
-.dark .buttons a.button:hover,
-.dark .home-buttons a.button:hover,
-.dark .entry-cover .buttons a.button:hover,
-[data-theme="dark"] .buttons a.button:hover,
-[data-theme="dark"] .home-buttons a.button:hover,
-[data-theme="dark"] .entry-cover .buttons a.button:hover {
+html[data-theme="dark"] .buttons a.button:hover {
   box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.5),
               0 4px 8px -2px rgba(0, 0, 0, 0.3);
 }
 
-.dark .buttons a.button:active,
-.dark .home-buttons a.button:active,
-[data-theme="dark"] .buttons a.button:active,
-[data-theme="dark"] .home-buttons a.button:active {
+html[data-theme="dark"] .buttons a.button:active {
   box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.3);
 }
 
-/* ============================================
-   辅助功能：尊重用户的"减少动态效果"设置
-   ============================================ */
-@media (prefers-reduced-motion: reduce) {
-  .buttons a.button,
-  .home-buttons a.button {
-    transition: none !important;
-    transform: none !important;
-  }
-}
-
-/* ============================================
-   强制缩小社交图标与按钮的间距
-   ============================================ */
-
-/* 社交图标容器：去掉下边距 */
 .social-icons {
   margin-bottom: 0 !important;
   padding-bottom: 0 !important;
 }
 
-/* 按钮容器：去掉上边距 */
 .buttons {
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
 
-/* 如果它们被包在 .home-info 里，也处理一下 */
 .home-info .social-icons {
   margin-bottom: 0 !important;
 }
 
 .home-info .buttons {
-  margin-top: 0.3rem !important;  /* 留一点点呼吸空间，设为 0 可完全紧贴 */
+  margin-top: 0.3rem !important;
+}
+
+/* ============================================
+   六、访客统计、最新文章卡片、评论容器、返回顶部
+   ============================================ */
+
+.site-stats {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #999;
+  margin: 30px 0 10px;
+  opacity: 0.7;
+}
+
+#latest-posts {
+  display: none;
+  max-width: 720px;
+  margin: 60px auto 40px;
+  padding: 0 20px;
+}
+
+#latest-posts h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-align: center;
+  color: #1a1a1a;
+}
+
+.post-cards {
+  display: grid;
+  gap: 16px;
+}
+
+.post-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+}
+
+.post-card a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.post-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.4;
+}
+
+.post-card time {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.view-all {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.view-all a {
+  display: inline-block;
+  padding: 10px 28px;
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 24px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.view-all a:hover {
+  background: #333;
+  transform: scale(1.05);
+}
+
+html[data-theme="dark"] .post-card {
+  background: rgba(40, 40, 40, 0.6);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .post-card h3,
+html[data-theme="dark"] #latest-posts h2 {
+  color: #e0e0e0;
+}
+
+html[data-theme="dark"] .view-all a {
+  background: #e0e0e0;
+  color: #1a1a1a;
+}
+
+html[data-theme="dark"] .view-all a:hover {
+  background: #fff;
+}
+
+.giscus-wrapper {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+#back-to-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 42px;
+  height: 42px;
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+  z-index: 9999;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transform: translateY(10px);
+}
+
+#back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  transform: scale(1.1);
+}
+
+html[data-theme="dark"] #back-to-top {
+  background: #e0e0e0;
+  color: #1a1a1a;
+}
+
+/* ============================================
+   七、移动端适配与无障碍降级
+   ============================================ */
+
+@media (max-width: 768px) {
+  .archive-tabs {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .archive-tab {
+    padding: 5px 14px;
+    font-size: 13px;
+  }
+
+  .archive-group {
+    padding: 16px 18px;
+    border-radius: 12px;
+  }
+
+  .archive-item {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .archive-item-title {
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .archive-item-tags {
+    width: 100%;
+    margin-left: 52px;
+    margin-top: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buttons a.button {
+    transition: none !important;
+    transform: none !important;
+  }
 }

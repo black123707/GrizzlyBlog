@@ -1,20 +1,53 @@
-.profile img,
-.profile_inner img {
-  width: 150px;
-  height: 150px;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
-
 /* ============================================
    代码块风格 - 高对比度莫兰迪色系 + 日夜双模式
-   放置路径: assets/css/extended/code-style.css
    ============================================ */
 
-/* ============================================
-   0. 终极重置 - 清空所有 Chroma 默认背景
-   ============================================ */
+/* ---------- 0. 日/夜色板变量 ---------- */
+:root {
+  --code-surface: #ede8e0;
+  --code-border: #ddd6cc;
+  --code-fg: #2a2622;
+  --code-inline-bg: #e0d8ce;
+  --code-copy-bg: #e0d8ce;
+  --code-copy-border: #d0c8be;
+  --code-copy-hover-bg: #d0c8be;
+  --code-copy-hover-fg: #1a1612;
 
+  --syn-comment: #7a7568;
+  --syn-keyword: #b56b6b;
+  --syn-string: #4e7a4e;
+  --syn-number: #5a7a8a;
+  --syn-func: #7a6a9e;
+  --syn-class: #9e7e4e;
+  --syn-op: #8a6a6a;
+  --syn-err-bg: rgba(181, 107, 107, 0.1);
+  --syn-hl-bg: rgba(160, 140, 120, 0.15);
+  --syn-ln: #b0a89d;
+}
+
+html[data-theme="dark"] {
+  --code-surface: #2d2a2e;
+  --code-border: #3d3a3e;
+  --code-fg: #f5f0e8;
+  --code-inline-bg: #3d3a3e;
+  --code-copy-bg: #3d3a3e;
+  --code-copy-border: #4d4a4e;
+  --code-copy-hover-bg: #4d4a4e;
+  --code-copy-hover-fg: #fff;
+
+  --syn-comment: #8a837a;
+  --syn-keyword: #d4b8b8;
+  --syn-string: #a8c4a8;
+  --syn-number: #a8bcc9;
+  --syn-func: #c4b8d4;
+  --syn-class: #d4c4a8;
+  --syn-op: #d4c4c4;
+  --syn-err-bg: rgba(212, 184, 184, 0.1);
+  --syn-hl-bg: rgba(180, 160, 140, 0.15);
+  --syn-ln: #6e6862;
+}
+
+/* ---------- 1. 重置 Chroma 默认背景与表格边框 ---------- */
 html body .post-content .highlight,
 html body .post-content .highlight pre,
 html body .post-content figure.highlight,
@@ -32,39 +65,30 @@ html body .post-content .highlight table td,
 html body .post-content .lntable,
 html body .post-content .lntd {
   background: transparent !important;
-  background-color: transparent !important;
   border: none !important;
   box-shadow: none !important;
   border-collapse: collapse !important;
   border-spacing: 0 !important;
 }
 
-/* ============================================
-   1. 外层容器圆角 + 背景（日间）
-   ============================================ */
-
+/* ---------- 2. 代码块容器与主体 ---------- */
 html body .post-content .highlight,
 html body .post-content figure.highlight {
-  background-color: #ede8e0 !important;
-  border: 1px solid #ddd6cc !important;
+  background-color: var(--code-surface) !important;
+  border: 1px solid var(--code-border) !important;
   border-radius: 10px !important;
   overflow: hidden !important;
   margin: 16px 0 !important;
 }
 
-/* ============================================
-   2. 代码块主体（日间）
-   ============================================ */
-
 html body .post-content .highlight pre,
 html body .post-content pre.chroma,
 html body .post-content .chroma pre,
 html body .post-content pre:has(> code) {
-  background-color: #ede8e0 !important;
-  color: #2a2622 !important;
+  background-color: var(--code-surface) !important;
+  color: var(--code-fg) !important;
   border-radius: 0 !important;
   border: none !important;
-  /* 修改：进一步缩小 padding */
   padding: 8px 14px !important;
   margin: 0 !important;
   overflow-x: auto !important;
@@ -72,295 +96,110 @@ html body .post-content pre:has(> code) {
   line-height: 1.65 !important;
 }
 
-/* 代码块内所有文字强制深色 */
 html body .post-content .highlight pre code,
 html body .post-content pre.chroma code,
 html body .post-content .chroma code,
 html body .post-content pre code,
 html body .post-content .highlight code {
-  color: #2a2622 !important;
+  color: var(--code-fg) !important;
   background: transparent !important;
-  background-color: transparent !important;
 }
 
-/* ============================================
-   3. 外层容器圆角 + 背景（夜间）
-   ============================================ */
-
-html[data-theme="dark"] body .post-content .highlight,
-html[data-theme="dark"] body .post-content figure.highlight,
-[data-theme="dark"] body .post-content .highlight,
-[data-theme="dark"] body .post-content figure.highlight,
-.dark body .post-content .highlight,
-.dark body .post-content figure.highlight {
-  background-color: #2d2a2e !important;
-  border: 1px solid #3d3a3e !important;
-}
-
-/* ============================================
-   4. 代码块主体（夜间）
-   ============================================ */
-
-html[data-theme="dark"] body .post-content .highlight pre,
-html[data-theme="dark"] body .post-content pre.chroma,
-html[data-theme="dark"] body .post-content .chroma pre,
-html[data-theme="dark"] body .post-content pre:has(> code),
-[data-theme="dark"] body .post-content .highlight pre,
-[data-theme="dark"] body .post-content pre.chroma,
-[data-theme="dark"] body .post-content .chroma pre,
-[data-theme="dark"] body .post-content pre:has(> code),
-.dark body .post-content .highlight pre,
-.dark body .post-content pre.chroma,
-.dark body .post-content .chroma pre,
-.dark body .post-content pre:has(> code) {
-  background-color: #2d2a2e !important;
-  color: #f5f0e8 !important;
-  border: none !important;
-}
-
-/* 代码块内所有文字强制奶白 */
-html[data-theme="dark"] body .post-content .highlight pre code,
-html[data-theme="dark"] body .post-content pre.chroma code,
-html[data-theme="dark"] body .post-content .chroma code,
-html[data-theme="dark"] body .post-content pre code,
-html[data-theme="dark"] body .post-content .highlight code,
-[data-theme="dark"] body .post-content .highlight pre code,
-[data-theme="dark"] body .post-content pre.chroma code,
-[data-theme="dark"] body .post-content .chroma code,
-[data-theme="dark"] body .post-content pre code,
-[data-theme="dark"] body .post-content .highlight code,
-.dark body .post-content .highlight pre code,
-.dark body .post-content pre.chroma code,
-.dark body .post-content .chroma code,
-.dark body .post-content pre code,
-.dark body .post-content .highlight code {
-  color: #f5f0e8 !important;
-  background: transparent !important;
-  background-color: transparent !important;
-}
-
-/* ============================================
-   5. 行内代码
-   ============================================ */
-
+/* ---------- 3. 行内代码 ---------- */
 html body .post-content code:not(pre code) {
   padding: 2px 6px;
   border-radius: 5px;
   font-size: 15px;
-  font-family: 'Courier New', monospace !important;
-  background: #e0d8ce;
-  color: #2a2622;
+  background: var(--code-inline-bg);
+  color: var(--code-fg);
 }
 
-html[data-theme="dark"] body .post-content code:not(pre code),
-[data-theme="dark"] body .post-content code:not(pre code),
-.dark body .post-content code:not(pre code) {
-  background: #3d3a3e;
-  color: #f5f0e8;
-}
-
-/* ============================================
-   6. 语法高亮 - 高对比度莫兰迪（日间）
-   ============================================ */
-
-/* 注释 - 明显可见但不抢眼 */
+/* ---------- 4. 语法高亮 Token ---------- */
+/* 注释 */
 html body .chroma .c, html body .chroma .cm, html body .chroma .c1,
 html body .chroma .ch, html body .chroma .cp, html body .chroma .cpf {
-  color: #7a7568 !important;
+  color: var(--syn-comment) !important;
   font-style: italic;
 }
 
-/* 关键字 - 深藕粉 */
+/* 关键字 */
 html body .chroma .k, html body .chroma .kc, html body .chroma .kd,
 html body .chroma .kn, html body .chroma .kp, html body .chroma .kr, html body .chroma .kt {
-  color: #b56b6b !important;
+  color: var(--syn-keyword) !important;
   font-weight: 600;
 }
 
-/* 字符串 - 深豆绿 */
+/* 字符串 */
 html body .chroma .s, html body .chroma .sa, html body .chroma .sb, html body .chroma .sc,
 html body .chroma .dl, html body .chroma .sd, html body .chroma .s2, html body .chroma .se,
 html body .chroma .sh, html body .chroma .si, html body .chroma .sx, html body .chroma .sr,
 html body .chroma .s1, html body .chroma .ss {
-  color: #4e7a4e !important;
+  color: var(--syn-string) !important;
 }
 
-/* 数字 - 深灰蓝 */
+/* 数字 */
 html body .chroma .m, html body .chroma .mb, html body .chroma .mf, html body .chroma .mh,
 html body .chroma .mi, html body .chroma .il, html body .chroma .mo {
-  color: #5a7a8a !important;
+  color: var(--syn-number) !important;
 }
 
-/* 函数名 - 深紫灰 */
+/* 函数名 */
 html body .chroma .nf, html body .chroma .fm {
-  color: #7a6a9e !important;
+  color: var(--syn-func) !important;
 }
 
-/* 类名 - 深金棕 */
+/* 类名 / 命名空间 */
 html body .chroma .nc, html body .chroma .nn {
-  color: #9e7e4e !important;
+  color: var(--syn-class) !important;
 }
 
-/* 变量名/普通文本 - 深暖灰 */
+/* 变量名 / 普通文本 */
 html body .chroma .n, html body .chroma .na, html body .chroma .nb,
 html body .chroma .bp, html body .chroma .nx, html body .chroma .nt {
-  color: #2a2622 !important;
+  color: var(--code-fg) !important;
 }
 
-/* 运算符 - 深灰红 */
+/* 运算符 */
 html body .chroma .o, html body .chroma .ow {
-  color: #8a6a6a !important;
+  color: var(--syn-op) !important;
 }
 
 /* 错误 */
 html body .chroma .err {
-  color: #b56b6b !important;
-  background: rgba(181, 107, 107, 0.1) !important;
+  color: var(--syn-keyword) !important;
+  background: var(--syn-err-bg) !important;
 }
 
 /* 高亮行 */
 html body .chroma .hl {
-  background: rgba(160, 140, 120, 0.15) !important;
+  background: var(--syn-hl-bg) !important;
   display: block;
   width: 100%;
 }
 
 /* 行号 */
 html body .chroma .lnt, html body .chroma .ln {
-  color: #b0a89d !important;
+  color: var(--syn-ln) !important;
   margin-right: 12px;
 }
 
-/* ============================================
-   7. 语法高亮 - 莫兰迪色系（夜间）
-   ============================================ */
-
-html[data-theme="dark"] body .chroma .c, html[data-theme="dark"] body .chroma .cm, html[data-theme="dark"] body .chroma .c1,
-html[data-theme="dark"] body .chroma .ch, html[data-theme="dark"] body .chroma .cp, html[data-theme="dark"] body .chroma .cpf,
-[data-theme="dark"] body .chroma .c, [data-theme="dark"] body .chroma .cm, [data-theme="dark"] body .chroma .c1,
-[data-theme="dark"] body .chroma .ch, [data-theme="dark"] body .chroma .cp, [data-theme="dark"] body .chroma .cpf,
-.dark body .chroma .c, .dark body .chroma .cm, .dark body .chroma .c1,
-.dark body .chroma .ch, .dark body .chroma .cp, .dark body .chroma .cpf {
-  color: #8a837a !important;
-}
-
-html[data-theme="dark"] body .chroma .k, html[data-theme="dark"] body .chroma .kc, html[data-theme="dark"] body .chroma .kd,
-html[data-theme="dark"] body .chroma .kn, html[data-theme="dark"] body .chroma .kp, html[data-theme="dark"] body .chroma .kr, html[data-theme="dark"] body .chroma .kt,
-[data-theme="dark"] body .chroma .k, [data-theme="dark"] body .chroma .kc, [data-theme="dark"] body .chroma .kd,
-[data-theme="dark"] body .chroma .kn, [data-theme="dark"] body .chroma .kp, [data-theme="dark"] body .chroma .kr, [data-theme="dark"] body .chroma .kt,
-.dark body .chroma .k, .dark body .chroma .kc, .dark body .chroma .kd,
-.dark body .chroma .kn, .dark body .chroma .kp, .dark body .chroma .kr, .dark body .chroma .kt {
-  color: #d4b8b8 !important;
-}
-
-html[data-theme="dark"] body .chroma .s, html[data-theme="dark"] body .chroma .sa, html[data-theme="dark"] body .chroma .sb, html[data-theme="dark"] body .chroma .sc,
-html[data-theme="dark"] body .chroma .dl, html[data-theme="dark"] body .chroma .sd, html[data-theme="dark"] body .chroma .s2, html[data-theme="dark"] body .chroma .se,
-html[data-theme="dark"] body .chroma .sh, html[data-theme="dark"] body .chroma .si, html[data-theme="dark"] body .chroma .sx, html[data-theme="dark"] body .chroma .sr,
-html[data-theme="dark"] body .chroma .s1, html[data-theme="dark"] body .chroma .ss,
-[data-theme="dark"] body .chroma .s, [data-theme="dark"] body .chroma .sa, [data-theme="dark"] body .chroma .sb, [data-theme="dark"] body .chroma .sc,
-[data-theme="dark"] body .chroma .dl, [data-theme="dark"] body .chroma .sd, [data-theme="dark"] body .chroma .s2, [data-theme="dark"] body .chroma .se,
-[data-theme="dark"] body .chroma .sh, [data-theme="dark"] body .chroma .si, [data-theme="dark"] body .chroma .sx, [data-theme="dark"] body .chroma .sr,
-[data-theme="dark"] body .chroma .s1, [data-theme="dark"] body .chroma .ss,
-.dark body .chroma .s, .dark body .chroma .sa, .dark body .chroma .sb, .dark body .chroma .sc,
-.dark body .chroma .dl, .dark body .chroma .sd, .dark body .chroma .s2, .dark body .chroma .se,
-.dark body .chroma .sh, .dark body .chroma .si, .dark body .chroma .sx, .dark body .chroma .sr,
-.dark body .chroma .s1, .dark body .chroma .ss {
-  color: #a8c4a8 !important;
-}
-
-html[data-theme="dark"] body .chroma .m, html[data-theme="dark"] body .chroma .mb, html[data-theme="dark"] body .chroma .mf, html[data-theme="dark"] body .chroma .mh,
-html[data-theme="dark"] body .chroma .mi, html[data-theme="dark"] body .chroma .il, html[data-theme="dark"] body .chroma .mo,
-[data-theme="dark"] body .chroma .m, [data-theme="dark"] body .chroma .mb, [data-theme="dark"] body .chroma .mf, [data-theme="dark"] body .chroma .mh,
-[data-theme="dark"] body .chroma .mi, [data-theme="dark"] body .chroma .il, [data-theme="dark"] body .chroma .mo,
-.dark body .chroma .m, .dark body .chroma .mb, .dark body .chroma .mf, .dark body .chroma .mh,
-.dark body .chroma .mi, .dark body .chroma .il, .dark body .chroma .mo {
-  color: #a8bcc9 !important;
-}
-
-html[data-theme="dark"] body .chroma .nf, html[data-theme="dark"] body .chroma .fm,
-[data-theme="dark"] body .chroma .nf, [data-theme="dark"] body .chroma .fm,
-.dark body .chroma .nf, .dark body .chroma .fm {
-  color: #c4b8d4 !important;
-}
-
-html[data-theme="dark"] body .chroma .nc, html[data-theme="dark"] body .chroma .nn,
-[data-theme="dark"] body .chroma .nc, [data-theme="dark"] body .chroma .nn,
-.dark body .chroma .nc, .dark body .chroma .nn {
-  color: #d4c4a8 !important;
-}
-
-html[data-theme="dark"] body .chroma .n, html[data-theme="dark"] body .chroma .na, html[data-theme="dark"] body .chroma .nb,
-html[data-theme="dark"] body .chroma .bp, html[data-theme="dark"] body .chroma .nx, html[data-theme="dark"] body .chroma .nt,
-[data-theme="dark"] body .chroma .n, [data-theme="dark"] body .chroma .na, [data-theme="dark"] body .chroma .nb,
-[data-theme="dark"] body .chroma .bp, [data-theme="dark"] body .chroma .nx, [data-theme="dark"] body .chroma .nt,
-.dark body .chroma .n, .dark body .chroma .na, .dark body .chroma .nb,
-.dark body .chroma .bp, .dark body .chroma .nx, .dark body .chroma .nt {
-  color: #f5f0e8 !important;
-}
-
-html[data-theme="dark"] body .chroma .o, html[data-theme="dark"] body .chroma .ow,
-[data-theme="dark"] body .chroma .o, [data-theme="dark"] body .chroma .ow,
-.dark body .chroma .o, .dark body .chroma .ow {
-  color: #d4c4c4 !important;
-}
-
-html[data-theme="dark"] body .chroma .err,
-[data-theme="dark"] body .chroma .err,
-.dark body .chroma .err {
-  color: #d4b8b8 !important;
-  background: rgba(212, 184, 184, 0.1) !important;
-}
-
-html[data-theme="dark"] body .chroma .hl,
-[data-theme="dark"] body .chroma .hl,
-.dark body .chroma .hl {
-  background: rgba(180, 160, 140, 0.15) !important;
-}
-
-html[data-theme="dark"] body .chroma .lnt, html[data-theme="dark"] body .chroma .ln,
-[data-theme="dark"] body .chroma .lnt, [data-theme="dark"] body .chroma .ln,
-.dark body .chroma .lnt, .dark body .chroma .ln {
-  color: #6e6862 !important;
-}
-
-/* ============================================
-   8. 复制按钮
-   ============================================ */
-
+/* ---------- 5. 复制按钮 ---------- */
 html body .copy-code {
   border-radius: 6px !important;
   padding: 4px 10px !important;
   font-size: 12px !important;
   transition: all 0.2s ease !important;
-  background: #e0d8ce !important;
-  color: #2a2622 !important;
-  border: 1px solid #d0c8be !important;
+  background: var(--code-copy-bg) !important;
+  color: var(--code-fg) !important;
+  border: 1px solid var(--code-copy-border) !important;
 }
 
 html body .copy-code:hover {
-  background: #d0c8be !important;
-  color: #1a1612 !important;
+  background: var(--code-copy-hover-bg) !important;
+  color: var(--code-copy-hover-fg) !important;
 }
 
-html[data-theme="dark"] body .copy-code,
-[data-theme="dark"] body .copy-code,
-.dark body .copy-code {
-  background: #3d3a3e !important;
-  color: #f5f0e8 !important;
-  border: 1px solid #4d4a4e !important;
-}
-
-html[data-theme="dark"] body .copy-code:hover,
-[data-theme="dark"] body .copy-code:hover,
-.dark body .copy-code:hover {
-  background: #4d4a4e !important;
-  color: #fff !important;
-}
-
-/* ============================================
-   9. 移动端适配
-   ============================================ */
-
+/* ---------- 6. 移动端适配 ---------- */
 @media (max-width: 768px) {
   html body .post-content .highlight,
   html body .post-content figure.highlight {
@@ -371,7 +210,6 @@ html[data-theme="dark"] body .copy-code:hover,
   html body .post-content pre.chroma,
   html body .post-content .chroma pre,
   html body .post-content pre:has(> code) {
-    /* 修改：移动端进一步缩小 */
     padding: 6px 10px !important;
     font-size: 14.5px !important;
   }
